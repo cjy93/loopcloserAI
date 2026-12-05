@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-sage: #CFE3CF;
+  --bg-cream: #FFF7EA;
+  --bg-paper: #FFFDF8;
+  --ink: #2F4F4B;
+  --ink-soft: #4A6B66;
+  --teal: #3E8A82;
+  --teal-dark: #2A6A63;
+  --red: #D64C4C;
+  --red-lip: #a83535;
+  --gold: #F2B84B;
+  --gold-lip: #c9912f;
+  --gold-ink: #5A3A00;
+  --leaf: #6FA66A;
+  --leaf-lip: #4e8049;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-sage);
+    color: var(--ink);
+    font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Fredoka", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+  }
+}
+
+.font-display {
+  font-family: "Fredoka", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-script {
+  font-family: "Pacifico", cursive;
+}
+
+.font-body {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.card-paper {
+  background-color: var(--bg-paper);
+  border: 2px solid rgba(47, 79, 75, 0.14);
+  border-radius: 1.35rem;
+  box-shadow: 0 5px 0 rgba(47, 79, 75, 0.16);
+}
+
+.card-cream {
+  background-color: var(--bg-cream);
+  border: 2px solid rgba(47, 79, 75, 0.14);
+  border-radius: 1.35rem;
+  box-shadow: 0 5px 0 rgba(47, 79, 75, 0.16);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1.5px solid rgba(47, 79, 75, 0.15);
+  box-shadow: 0 2px 0 rgba(47, 79, 75, 0.12);
+}
+
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  border-radius: 1rem;
+  padding: 0.65rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.btn-tactile:disabled {
+  opacity: 0.92;
+  cursor: default;
+}
+
+.btn-tactile-red {
+  background-color: var(--red);
+  color: #FFFDF8;
+  box-shadow: 0 6px 0 var(--red-lip);
+}
+
+.btn-tactile-red:hover:not(:disabled) {
+  background-color: #df5858;
+}
+
+.btn-tactile-red:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--red-lip);
+}
+
+.btn-tactile-gold {
+  background-color: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 6px 0 var(--gold-lip);
+}
+
+.btn-tactile-gold:hover:not(:disabled) {
+  background-color: #f6c360;
+}
+
+.btn-tactile-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--gold-lip);
+}
+
+.btn-tactile-teal {
+  background-color: var(--teal);
+  color: #FFFDF8;
+  box-shadow: 0 6px 0 var(--teal-dark);
+}
+
+.btn-tactile-teal:hover:not(:disabled) {
+  background-color: #469990;
+}
+
+.btn-tactile-teal:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--teal-dark);
+}
+
+.btn-tactile-cream {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  border: 2px solid rgba(47, 79, 75, 0.16);
+  box-shadow: 0 5px 0 rgba(47, 79, 75, 0.16);
+}
+
+.btn-tactile-cream:hover:not(:disabled) {
+  background-color: #FFFDF8;
+}
+
+.btn-tactile-cream:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(47, 79, 75, 0.16);
+}

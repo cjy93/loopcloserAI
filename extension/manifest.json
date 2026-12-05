@@ -2,7 +2,17 @@
   "manifest_version": 3,
   "name": "LoopCloser AI - EOD Cognitive Companion",
   "version": "1.0",
-  "permissions": ["history", "tabs", "activeTab", "storage", "scripting"],
+  "description": "Privacy-first cognitive companion that logs your active workflow and synthesizes an EOD Agenda Notebook.",
+  "permissions": [
+    "history",
+    "tabs",
+    "activeTab",
+    "storage",
+    "scripting",
+    "offscreen",
+    "idle",
+    "alarms"
+  ],
   "host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js"
@@ -10,10 +20,12 @@
   "content_scripts": [
     {
       "matches": ["https://web.whatsapp.com/*"],
-      "js": ["content_whatsapp.js"]
+      "js": ["content_whatsapp.js"],
+      "run_at": "document_idle"
     }
   ],
   "action": {
-    "default_title": "Open LoopCloser Dashboard"
+    "default_title": "LoopCloser AI",
+    "default_popup": "popup.html"
   }
 }
