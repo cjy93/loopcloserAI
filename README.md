@@ -1,50 +1,88 @@
 # LoopCloser AI
 
-An **On-Demand Cognitive Companion** (Chrome Extension + React Web App) built for the **JustBuildLah with Gemini 4** hackathon.
+An **On-Demand Cognitive Companion** (Chrome Extension + React/Express Web App) powered by **Gemini 4** (`gemini-4-hydrogen` and `gemini-4-neon` on Vertex AI).
 
-LoopCloser AI passively observes laptop activity from the moment the computer boots up or wakes from sleep, and synthesizes an actionable **Agenda Notebook** whenever you click **Wrap Up & Analyze** in Chrome—whether at the end of the day or days later.
+LoopCloser AI observes your active screen & browsing work on your command and synthesizes an actionable **Cognitive Wrap-Up Agenda**—separating completed deep work (`>120s` reads, finished tasks) from open loops (`<25s` quick skims, half-done drafts, and fast-scrolled WhatsApp messages).
 
-## Core Features
+---
 
-1. **Auto-Resume Screen Capture & Multi-Day Analysis**
-   - Automatically starts/resumes periodic activity tracking on system startup or wake from sleep.
-   - Persists session logs locally across sleep cycles and restarts until you trigger synthesis.
+## Key Features
 
-2. **Half-Done Task Recovery**
-   - Flags documents, emails, forms, or tasks started halfway and left unfinished, while cross-referencing later activity so resolved items move to **Completed Work**.
+### 1. 2-Card Multi-Page Dashboard
+- **Clickable `LoopCloser AI` Logo & Favicon**: Click the logo from any sub-page to bounce back to the landing cards.
+- **✅ End of Day Summary**:
+  - Completed accomplishments (`>120s` full reads & resolved work).
+  - Extracted WhatsApp knowledge & task to-dos.
+  - **🧠 Gemini Memory & Personal Intelligence (`Memory Summary`)**: Cross-session insights into ongoing projects and focus areas.
+- **⏳ Done Half-Way**:
+  - Unfinished drafts, emails, and tasks left half-way.
+  - **⚡ Skimmed Too Fast (`<25s` dwell)**: Articles or papers clicked away from too quickly, flagged to revisit.
+  - **💬 WhatsApp Fast-Scroll Missed Messages**: Messages scrolled past too fast (`>1500 px/sec`).
 
-3. **WhatsApp Fast-Scroll & Knowledge Triage**
-   - Detects fast scrolling on WhatsApp Web, surfaces messages you likely missed, and extracts actionable to-dos or key knowledge points into a separate list.
+### 2. Per-Track Selection & Voice Control
+- **Daily Track Selector (`☑ Track` / `☐ Select`)**: Choose to track **both** tracks or **just 1** before starting.
+- **Start Only on Your Command**: Tracking never auto-starts on boot; it starts **only** when you click **▶ Start Tracking** or say **`"loopcloser start tracking"`**, and stops on your command or laptop shutdown/lock.
+- **Built-In Voice Commands (Web Speech API)**:
+  - `"loopcloser start tracking"`
+  - `"loopcloser stop tracking"`
+  - `"loopcloser select all"`
+  - `"loopcloser select summary"`
+  - `"loopcloser select half done"`
 
-4. **Zero-Knowledge Credit Card Cleanup Reminders**
-   - Uses Luhn validation (`extension/privacy_shield.js`) to detect credit card numbers and CVV/expiry fields locally in the browser and blacks them out on `<canvas>` **before** anything is saved or sent to Gemini 4.
-   - Stores **only** the website domain to remind you to remove card details or cancel trials on time.
+### 3. Historical Date, Cluster & Collection Synthesis
+- Filter and re-analyze any **single date**, **date cluster** (`Today`, `Last 3 Days`, `Last 7 Days`), or **custom collection of historical dates** (`POST /api/synthesize` with `{ dates }`).
 
-5. **Browsing History Dwell-Time Filtering**
-   - Uses tab dwell time to separate quick skims (`<25s`, flagged to revisit) from full reads (`>120s`, summarized under **Completed Work**).
+### 4. Browser Screen Capture + Chrome Extension
+- **Web App (`getDisplayMedia`)**: Click **▶ Start Tracking** (or **📸 Snap Screen**) directly in the web app to capture frames from your screen/tabs.
+- **Chrome Extension (Manifest V3, `extension/`)**: Tracks active tab URLs, dwell times (`<25s` vs `>120s`), `chrome.history`, and WhatsApp Web scroll velocity (`content_whatsapp.js`).
 
-## Tech Stack & Architecture
+---
 
-- **Chrome Extension (Manifest V3)**: `extension/`
-  - `manifest.json` — Extension configuration and permissions.
-  - `privacy_shield.js` — Local Luhn-verified credit card & CVV/expiry redaction on `<canvas>`.
-- **Web App & Gemini 4 Integration**: `web-app/`
-  - `src/components/AgendaNotebook.tsx` — 5-section Cognitive Agenda Notebook UI (`EODAgendaData`).
-  - `src/lib/prompts.ts` — Stage 1 triage & Stage 2 cross-session synthesis prompts + strict JSON Schemas.
-  - `src/lib/gemini.ts` — Unified `@google/genai` SDK client using `gemini-4-hydrogen` (Stage 1 multimodal triage) and `gemini-4-neon` (Stage 2 synthesis).
-  - `src/data/mock_eod_data.json` — Sample multi-day session payload for demo/testing.
+## Architecture & Tech Stack
 
-## Environment Configuration
+- **Frontend (`web-app/src/`)**: React 18, TypeScript, Vite, Tailwind CSS (`Fredoka`, `Pacifico`, and `Nunito` typography).
+- **Backend (`web-app/server/`)**: Express (`PORT || 8080`) with `@google/genai` SDK:
+  - `POST /api/triage` — Stage 1 multimodal snapshot analysis via `gemini-4-hydrogen` (with automatic local metadata fallback on `429/503`).
+  - `POST /api/synthesize` — Stage 2 cross-session synthesis + Memory Summary via `gemini-4-neon`.
+  - `GET /api/logs/status`, `GET /api/logs/dates`, `GET /api/snapshots`, `GET /api/memory`, `POST /api/tracking/start`, `POST /api/tracking/stop`.
+- **Persistence (`web-app/logs/`)**: Local JSON storage (`session_activity.json`, `archive/`, `thumbnails.json`, `memory_summary.json`, `tracking_state.json`).
+- **Deployment (`web-app/Dockerfile`)**: Containerized for Google Cloud Run (`justbuildlah` / `affable-fabric-516802-v2`).
 
-Create a `.env` file (never commit it) with either:
+---
 
-- **Google Cloud Run / Gemini Platform (ADC)**
-  ```env
-  GOOGLE_CLOUD_PROJECT=your-project-id
-  GOOGLE_CLOUD_LOCATION=global
-  GOOGLE_GENAI_USE_ENTERPRISE=true
-  ```
-- **Google AI Studio (Local Dev)**
-  ```env
-  GEMINI_API_KEY=your-api-key
-  ```
+## Quick Start
+
+### 1. Environment Setup
+Configure `.env` at the repository root (already excluded by `.gitignore`):
+```env
+GEMINI_BACKEND=vertex
+GOOGLE_CLOUD_PROJECT=affable-fabric-516802-v2
+GOOGLE_CLOUD_LOCATION=global
+GOOGLE_GENAI_USE_ENTERPRISE=true
+GEMINI_TRIAGE_MODEL=gemini-4-hydrogen
+GEMINI_SYNTHESIS_MODEL=gemini-4-neon
+```
+
+### 2. Run Locally
+```powershell
+cd web-app
+npm install
+npm run dev
+```
+- **Web App:** `http://localhost:5173/`
+- **Backend API:** `http://localhost:8080`
+
+### 3. Load the Chrome Extension (Optional for Multi-Tab URL Tracking)
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select `extension/`.
+3. Click the **LoopCloser AI** icon in Chrome to start tracking or trigger wrap-up.
+
+### 4. Deploy to Google Cloud Run
+```powershell
+gcloud run deploy loopcloser-ai `
+  --source ./web-app `
+  --project affable-fabric-516802-v2 `
+  --region asia-southeast1 `
+  --allow-unauthenticated `
+  --set-env-vars GOOGLE_CLOUD_PROJECT=affable-fabric-516802-v2,GOOGLE_CLOUD_LOCATION=global,GOOGLE_GENAI_USE_ENTERPRISE=true
+```
