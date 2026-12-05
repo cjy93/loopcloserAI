@@ -1,0 +1,28 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Runtime session logs & local captures (may contain user activity)
+web-app/logs/
+*.log
+
+# Temporary files
+skills-index.json
+skills-tree.json
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

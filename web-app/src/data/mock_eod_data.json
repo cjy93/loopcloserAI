@@ -1,0 +1,49 @@
+{
+  "half_done_tasks": [
+    {
+      "task": "Drafting Q4 Pitch Deck (stopped at Slide 4)",
+      "app": "Google Slides",
+      "last_seen": "11:20 AM"
+    },
+    {
+      "task": "Reply to Vendor Venue Invoice email",
+      "app": "Gmail",
+      "last_seen": "2:45 PM"
+    }
+  ],
+  "whatsapp_missed_and_todos": {
+    "missed_messages": [
+      {
+        "sender": "Marcus (Design)",
+        "snippet": "Hey, can you confirm if we're using the dark theme palette before 6pm?"
+      },
+      {
+        "sender": "SG Builders Chat",
+        "snippet": "Shared Luma check-in QR details (scrolled past in 0.8s)"
+      }
+    ],
+    "knowledge_and_task_todos": [
+      "Test Gemini 4 structured output schema with responseMimeType: application/json",
+      "Book team lunch spot near Tanjong Pagar for Friday"
+    ]
+  },
+  "card_removal_reminders": [
+    {
+      "domain": "pro-analytics-tool.io",
+      "reason": "14-day free trial checkout detected (card digits redacted locally)",
+      "captured_at": "1:15 PM"
+    }
+  ],
+  "quick_skims_to_revisit": [
+    {
+      "title": "Deep Dive: Multimodal Context Caching Architecture",
+      "url": "https://google.dev",
+      "dwell_seconds": 14
+    }
+  ],
+  "daily_accomplishments_summary": [
+    "Read full article: 'Building Privacy-First Browser Agents' (4m 30s dwell time)",
+    "Completed GitHub PR review for authentication middleware",
+    "Submitted JustBuildLah hackathon registration"
+  ]
+}

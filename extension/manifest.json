@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "LoopCloser AI - EOD Cognitive Companion",
+  "version": "1.0",
+  "permissions": ["history", "tabs", "activeTab", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content_whatsapp.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Open LoopCloser Dashboard"
+  }
+}
