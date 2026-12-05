@@ -53,6 +53,25 @@ Deployed on Google Cloud Run at https://loopcloser-ai-324539552127.asia-southeas
 
 ---
 
+## Gemini & Google Tools Used
+
+- **Gemini 4 Models (via Vertex AI)**
+  - **`gemini-4-hydrogen`**: Stage 1 multimodal screenshot & metadata triage (`POST /api/triage`) using `MediaResolution.MEDIA_RESOLUTION_MEDIUM` and strict JSON Schema (`responseMimeType: "application/json"`, `responseJsonSchema`).
+  - **`gemini-4-neon`**: Stage 2 cross-session reasoning, agenda synthesis, and **Gemini Memory & Personal Intelligence (`Memory Summary`)** (`POST /api/synthesize`).
+  - **`gemini-3.8-flash-tts`**: Gemini Text-to-Speech (`Aoede` voice) used to generate synced narration for the demo video.
+- **Unified Google Gen AI SDK (`@google/genai`)**
+  - Configured for **Vertex AI** (`vertexai: true`, Application Default Credentials / Cloud Run service account, `GOOGLE_CLOUD_PROJECT=affable-fabric-516802-v2`, `GOOGLE_CLOUD_LOCATION=global`).
+- **Google Cloud Platform**
+  - **Google Cloud Run** (`asia-southeast1`) — Serverless container hosting (`https://loopcloser-ai-324539552127.asia-southeast1.run.app/`).
+  - **Google Cloud Build & Artifact Registry** — Automated Docker build and deployment from `web-app/Dockerfile`.
+  - **Vertex AI API (`aiplatform.googleapis.com`)** — Model inference endpoint.
+- **Google Chrome & Web Tools**
+  - **Chrome Extension Manifest V3 APIs**: `chrome.tabs`, `chrome.history`, `chrome.idle`, `chrome.alarms`, `chrome.storage.local`, and `chrome.offscreen`.
+  - **Google Fonts**: `Fredoka`, `Pacifico`, and `Nunito`.
+  - **Google Agent Skills (`google/skills`)**: `gemini-api` and `finding-google-skills` for verified Gemini 4 model IDs and SDK patterns.
+
+---
+
 ## Architecture & Tech Stack
 
 - **Frontend (`web-app/src/`)**: React 18, TypeScript, Vite, Tailwind CSS (`Fredoka`, `Pacifico`, and `Nunito` typography).
