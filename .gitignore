@@ -26,3 +26,7 @@ skills-tree.json
 Thumbs.db
 .vscode/
 .idea/
+
+
+# Larger
+*.mp4

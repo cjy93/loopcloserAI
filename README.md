@@ -4,6 +4,21 @@ An **On-Demand Cognitive Companion** (Chrome Extension + React/Express Web App) 
 
 LoopCloser AI observes your active screen & browsing work on your command and synthesizes an actionable **Cognitive Wrap-Up Agenda**—separating completed deep work (`>120s` reads, finished tasks) from open loops (`<25s` quick skims, half-done drafts, and fast-scrolled WhatsApp messages).
 
+Deployed on Google Cloud Run at https://loopcloser-ai-324539552127.asia-southeast1.run.app/ 
+
+---
+
+## Screenshots
+
+### Landing Page — Track Selection, Voice Commands & Historical Date Clustering
+![LoopCloser AI Landing Page](docs/screenshots/landing-page.png)
+
+### End of Day Summary & Gemini Memory Summary
+![End of Day Summary](docs/screenshots/eod-summary.png)
+
+### Done Half-Way & Skimmed Too Fast (<25s)
+![Done Half-Way](docs/screenshots/half-done.png)
+
 ---
 
 ## Key Features

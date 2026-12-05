@@ -103,6 +103,7 @@ app.use(
       if (
         !origin ||
         origin.startsWith("chrome-extension://") ||
+        origin.endsWith(".run.app") ||
         ALLOWED_STATIC_ORIGINS.has(origin)
       ) {
         callback(null, true);
